@@ -1,0 +1,61 @@
+; Settings for mist_switch_config_compliance.py
+; Copy this file to mist_switch_config_compliance.ini and add your API token.
+; *.ini files are git-ignored so your token is never committed.
+;
+; The script is READ-ONLY: it only makes GET calls to Mist. It changes nothing.
+; An Observer (read-only) token is enough.
+
+[mist]
+; Your Mist cloud API host, e.g. https://api.mist.com (Global 01), https://api.eu.mist.com (EMEA 01),
+; https://api.gc3.mist.com (EMEA 02) - use the one that matches your dashboard URL
+api_host = https://api.eu.mist.com
+api_token = PASTE_YOUR_API_TOKEN_HERE
+; Your Mist org ID (Organization > Settings in the Mist dashboard)
+org_id = PASTE_YOUR_ORG_ID_HERE
+
+[run]
+; Only check sites whose name contains this text (leave blank for all sites)
+; e.g. LONDON to test on a few sites first
+site_name_filter =
+; Also list sites that have a switch template but no switches yet (1 extra call per site)
+include_sites_without_switches = false
+; Seconds to pause between API calls (2 calls per site, so 0 is fine for most orgs)
+pause_between_calls = 0
+; Stop before the per-site checks if they would leave fewer than this many calls this hour
+; (Mist allows 5000 calls per hour per token)
+keep_calls_in_reserve = 200
+; Folder for the Excel report (. = current folder, ~ = your home folder)
+; Filename is switch_config_compliance_<org name>_<site filter or ALL-SITES>_<date_time>UTC.xlsx
+report_folder = .
+
+[checks]
+; Name of the switch template every site should use (blank = don't check)
+expected_template =
+; Recognise changes Campus Fabric (EVPN) makes for you (VRFs, IRB subnets/gateways, DHCP relay,
+; loopbacks/OSPF/BGP on fabric switches) and list them as Info instead of overrides
+campus_fabric_aware = true
+; Treat a port description changed on the switch (same profile) as Info instead of Low
+port_description_changes_are_info = false
+; Extra switch-level settings to treat as expected per switch (comma separated setting names,
+; e.g. snmp_config, ntp_servers) - management IP, Virtual Chassis and notes are always expected
+expected_switch_settings =
+; {{variables}} to ignore in the undefined-variable check, comma separated
+ignore_vars =
+
+[severity]
+; Change the severity of any check: High, Medium, Low or Info (see the Checks sheet for all codes)
+; e.g.
+; SWITCH_CLI = Medium
+; SITE_ITEM_COPY = Info
+
+[network]
+; Only needed behind a company HTTPS proxy such as Zscaler - leave as is otherwise.
+; Trust the Windows/macOS certificate store (needs truststore, installed by requirements.txt)
+use_system_certs = true
+; Or give the path to your company's root certificate (.pem) - leave blank if not needed
+ca_bundle =
+; Last resort only: false turns certificate checking off completely
+verify_ssl = true
+; Explicit proxies - usually not needed, HTTP_PROXY / HTTPS_PROXY environment variables are used anyway
+http_proxy =
+https_proxy =

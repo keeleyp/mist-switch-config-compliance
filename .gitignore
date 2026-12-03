@@ -1,0 +1,6 @@
+*.ini
+!mist_switch_config_compliance.ini.example
+*.xlsx
+*.json
+__pycache__/
+.DS_Store
